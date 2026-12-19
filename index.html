@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>똥다리불닭발 호호얼큰이 주문하기</title>
+  <style>
+    :root {
+      --main-red: #E63946;
+      --soft-red: #FFEAEA;
+      --bg-white: #FFFFFF;
+      --text-dark: #2B2D42;
+      --text-gray: #6C757D;
+      --border: #F1E3E3;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif; }
+    body { background: #FFF8F8; color: var(--text-dark); padding-bottom: 100px; }
+    header {
+      background: var(--main-red); color: white; padding: 18px 16px;
+      text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px;
+      box-shadow: 0 4px 12px rgba(230, 57, 70, 0.25);
+    }
+    header h1 { font-size: 20px; margin-bottom: 6px; }
+    .table-badge {
+      display: inline-block; background: white; color: var(--main-red);
+      padding: 4px 14px; border-radius: 20px; font-weight: bold; font-size: 14px;
+    }
+    .table-select-box {
+      margin: 12px 16px 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: white; padding: 10px; border-radius: 14px; border: 1.5px solid var(--soft-red);
+    }
+    .table-select-box select {
+      border: 1.5px solid var(--main-red); border-radius: 10px; padding: 4px 10px;
+      font-size: 15px; font-weight: bold; color: var(--main-red); background: white;
+    }
+    .container { max-width: 520px; margin: 0 auto; padding: 14px 16px; }
+    .category-title {
+      font-size: 17px; font-weight: bold; color: var(--main-red);
+      margin: 20px 0 10px; padding-left: 8px; border-left: 4px solid var(--main-red);
+    }
+    .menu-card {
+      background: var(--bg-white); border: 1.5px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .menu-info h3 { font-size: 15px; margin-bottom: 4px; }
+    .menu-info p { font-size: 12px; color: var(--text-gray); margin-bottom: 4px; }
+    .menu-price { font-size: 15px; font-weight: bold; color: var(--text-dark); }
+    .sold-out { opacity: 0.5; }
+    .add-btn {
+      background: var(--soft-red); color: var(--main-red); border: none;
+      padding: 8px 14px; border-radius: 12px; font-weight: bold; font-size: 14px; cursor: pointer;
+    }
+    .add-btn:active { background: var(--main-red); color: white; }
+    .add-btn:disabled { background: #eee; color: #999; cursor: not-allowed; }
+    .cart-bar {
+      position: fixed; bottom: 0; left: 0; right: 0; background: white;
+      border-top: 2px solid var(--soft-red); padding: 12px 16px;
+      display: flex; justify-content: center; box-shadow: 0 -4px 14px rgba(0,0,0,0.06);
+    }
+    .cart-inner { width: 100%; max-width: 520px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .order-btn {
+      background: var(--main-red); color: white; border: none; padding: 12px 22px;
+      border-radius: 14px; font-size: 16px; font-weight: bold; cursor: pointer;
+    }
+    .order-btn:disabled { background: #ccc; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45);
+      align-items: center; justify-content: center; padding: 16px; z-index: 99;
+    }
+    .modal-content {
+      background: white; width: 100%; max-width: 420px; border-radius: 20px;
+      padding: 20px; max-height: 85vh; overflow-y: auto;
+    }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .cart-item {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 0; border-bottom: 1px dashed var(--border);
+    }
+    .qty-controls button {
+      width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--main-red);
+      background: white; color: var(--main-red); font-weight: bold; cursor: pointer;
+    }
+    .memo-input {
+      width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px; margin-top: 12px; font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔥 똥다리불닭발 호호얼큰이</h1>
+  <div class="table-badge" id="tableBadge">테이블을 선택해주세요</div>
+</header>
+
+<div class="table-select-box">
+  <label for="tableSelect"><strong>🪑 테이블 번호</strong></label>
+  <select id="tableSelect">
+    <option value="">선택</option>
+    <option value="1">1번 테이블</option>
+    <option value="2">2번 테이블</option>
+    <option value="3">3번 테이블</option>
+    <option value="4">4번 테이블</option>
+    <option value="5">5번 테이블</option>
+    <option value="6">6번 테이블</option>
+    <option value="7">7번 테이블</option>
+    <option value="8">8번 테이블</option>
+    <option value="포장">포장 주문</option>
+  </select>
+</div>
+
+<div class="container" id="menuContainer"></div>
+
+<div class="cart-bar">
+  <div class="cart-inner">
+    <div>
+      <div style="font-size:12px; color:var(--text-gray);">담은 메뉴 <span id="cartCount">0</span>개</div>
+      <div style="font-size:18px; font-weight:bold; color:var(--main-red);" id="cartTotal">0원</div>
+    </div>
+    <button class="order-btn" id="openCartBtn" disabled>주문하기</button>
+  </div>
+</div>
+
+<div class="modal" id="cartModal">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2 style="color:var(--main-red); font-size:18px;">🛒 주문 확인</h2>
+      <button onclick="closeModal()" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
+    </div>
+    <div id="cartItemsList"></div>
+    <input type="text" id="orderMemo" class="memo-input" placeholder="요청사항 (예: 맵기 조절, 덜 맵게 등)">
+    <div style="margin-top:14px; text-align:right; font-weight:bold; font-size:17px;">
+      총 결제 예정: <span id="modalTotal" style="color:var(--main-red);">0원</span>
+    </div>
+    <button class="order-btn" style="width:100%; margin-top:14px;" id="submitOrderBtn">사장님께 주문 전송!</button>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+  // 👇 여기에 Firebase에서 복사한 설정값을 붙여넣으세요!
+  const firebaseConfig = {
+    apiKey: "AIzaSyD0_gl5teV3qd4oBt7coouTEvBQsXtXNiY",
+    authDomain: "tableorder-3b817.firebaseapp.com",
+    databaseURL: "https://tableorder-3b817-default-rtdb.firebaseio.com",
+    projectId: "tableorder-3b817",
+    storageBucket: "tableorder-3b817.firebasestorage.app",
+    messagingSenderId: "997170651371",
+    appId: "1:997170651371:web:402990c8f7deda19219eae",
+    measurementId: "G-L00Q8Z7QXL"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getDatabase(app);
+
+  const MENU_DATA = [
+    {
+      category: "🔥 세트 메뉴 (구성 포함)",
+      items: [
+        { id: "s1", name: "무뼈세트1 (1인)", desc: "무뼈닭발 1인 + 계란찜 + 주먹밥", price: 21000 },
+        { id: "s2", name: "무뼈세트2 (2인)", desc: "무뼈닭발 2인 + 계란찜 + 주먹밥", price: 27000 },
+        { id: "s3", name: "무뼈세트3 (3인)", desc: "무뼈닭발 3인 + 계란찜 + 주먹밥", price: 33000 },
+        { id: "s4", name: "날개세트 (2인)", desc: "닭날개 2인 + 계란찜 + 주먹밥", price: 27000 },
+        { id: "s5", name: "발목세트1 (1인)", desc: "무뼈닭발 + 닭목살", price: 21000 },
+        { id: "s6", name: "발목세트2 (2인)", desc: "무뼈닭발 + 닭목살", price: 27000 },
+        { id: "s7", name: "발목세트3 (3인)", desc: "무뼈닭발 + 닭목살", price: 33000 },
+        { id: "s8", name: "뼈세트 (2인)", desc: "뼈닭발 2인 + 계란찜 + 주먹밥", price: 27000 },
+        { id: "s9", name: "막발세트2 (2인)", desc: "막창 + 무뼈닭발", price: 30000 },
+        { id: "s10", name: "막발세트3 (3인)", desc: "막창 + 무뼈닭발", price: 36000 }
+      ]
+    },
+    {
+      category: "🍗 단품 메뉴",
+      items: [
+        { id: "m1", name: "[막발] 단품 2인", desc: "막창 + 무뼈닭발", price: 23000 },
+        { id: "m2", name: "[막발] 단품 3인", desc: "막창 + 무뼈닭발", price: 29000 },
+        { id: "m3", name: "[발목] 단품 1인", desc: "무뼈닭발 + 닭목살", price: 13000 },
+        { id: "m4", name: "[발목] 단품 2인", desc: "무뼈닭발 + 닭목살", price: 20000 },
+        { id: "m5", name: "[발목] 단품 3인", desc: "무뼈닭발 + 닭목살", price: 26000 },
+        { id: "m6", name: "무뼈닭발 1인", desc: "", price: 13000 },
+        { id: "m7", name: "무뼈닭발 2인", desc: "", price: 20000 },
+        { id: "m8", name: "무뼈닭발 3인", desc: "", price: 26000 },
+        { id: "m9", name: "뼈닭발 1인", desc: "", price: 12000 },
+        { id: "m10", name: "뼈닭발 2인", desc: "", price: 20000 },
+        { id: "m11", name: "닭날개 1인", desc: "", price: 12000 },
+        { id: "m12", name: "닭날개 2인", desc: "", price: 20000 },
+        { id: "m13", name: "닭꼬지 (4개)", desc: "", price: 14000 },
+        { id: "m14", name: "영계통닭", desc: "현재 품절", price: 12000, soldOut: true }
+      ]
+    },
+    {
+      category: "🍚 사이드 메뉴",
+      items: [
+        { id: "sd1", name: "계란찜", desc: "", price: 5000 },
+        { id: "sd2", name: "누룽지탕", desc: "", price: 5000 },
+        { id: "sd3", name: "주먹밥", desc: "", price: 4000 }
+      ]
+    },
+    {
+      category: "🥤 음료 & 주류",
+      items: [
+        { id: "d1", name: "쿨피스 복숭아 (450ml)", desc: "", price: 2000 },
+        { id: "d2", name: "코카콜라", desc: "", price: 2000 },
+        { id: "d3", name: "코카콜라 제로", desc: "", price: 2000 },
+        { id: "d4", name: "칠성사이다", desc: "", price: 2000 },
+        { id: "d5", name: "칠성사이다 제로", desc: "", price: 2000 },
+        { id: "a1", name: "대선", desc: "주류", price: 4000 },
+        { id: "a2", name: "좋은데이", desc: "주류", price: 4000 },
+        { id: "a3", name: "진로", desc: "주류", price: 4000 },
+        { id: "a4", name: "참이슬 후레쉬", desc: "주류", price: 4000 },
+        { id: "a5", name: "카스 병맥주", desc: "주류", price: 4000 },
+        { id: "a6", name: "테라 병맥주", desc: "주류", price: 4000 }
+      ]
+    }
+  ];
+
+  let cart = {};
+  const tableSelect = document.getElementById("tableSelect");
+  const tableBadge = document.getElementById("tableBadge");
+
+  // URL에 ?table=1 있으면 자동 선택
+  const params = new URLSearchParams(window.location.search);
+  const urlTable = params.get("table");
+  if (urlTable) {
+    tableSelect.value = urlTable;
+    tableBadge.textContent = urlTable === "포장" ? "포장 주문" : `${urlTable}번 테이블`;
+  }
+  tableSelect.addEventListener("change", () => {
+    tableBadge.textContent = tableSelect.value ? (tableSelect.value === "포장" ? "포장 주문" : `${tableSelect.value}번 테이블`) : "테이블을 선택해주세요";
+  });
+
+  function renderMenu() {
+    const container = document.getElementById("menuContainer");
+    container.innerHTML = MENU_DATA.map(cat => `
+      <div class="category-title">${cat.category}</div>
+      ${cat.items.map(item => `
+        <div class="menu-card ${item.soldOut ? 'sold-out' : ''}">
+          <div class="menu-info">
+            <h3>${item.name}</h3>
+            ${item.desc ? `<p>${item.desc}</p>` : ''}
+            <div class="menu-price">${item.price.toLocaleString()}원</div>
+          </div>
+          <button class="add-btn" ${item.soldOut ? 'disabled' : ''} onclick="addToCart('${item.id}', '${item.name}', ${item.price})">
+            ${item.soldOut ? '품절' : '+ 담기'}
+          </button>
+        </div>
+      `).join('')}
+    `).join('');
+  }
+
+  window.addToCart = (id, name, price) => {
+    if (!cart[id]) cart[id] = { name, price, qty: 0 };
+    cart[id].qty += 1;
+    updateCartBar();
+  };
+
+  window.changeQty = (id, delta) => {
+    if (!cart[id]) return;
+    cart[id].qty += delta;
+    if (cart[id].qty <= 0) delete cart[id];
+    updateCartBar();
+    renderCartModal();
+  };
+
+  function updateCartBar() {
+    const items = Object.values(cart);
+    const count = items.reduce((s, i) => s + i.qty, 0);
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById("cartCount").textContent = count;
+    document.getElementById("cartTotal").textContent = total.toLocaleString() + "원";
+    document.getElementById("openCartBtn").disabled = count === 0;
+  }
+
+  function renderCartModal() {
+    const list = document.getElementById("cartItemsList");
+    const entries = Object.entries(cart);
+    if (entries.length === 0) {
+      closeModal();
+      return;
+    }
+    list.innerHTML = entries.map(([id, item]) => `
+      <div class="cart-item">
+        <div>
+          <div style="font-weight:bold; font-size:15px;">${item.name}</div>
+          <div style="font-size:13px; color:var(--text-gray);">${(item.price * item.qty).toLocaleString()}원</div>
+        </div>
+        <div class="qty-controls">
+          <button onclick="changeQty('${id}', -1)">-</button>
+          <span style="margin:0 8px; font-weight:bold;">${item.qty}</span>
+          <button onclick="changeQty('${id}', 1)">+</button>
+        </div>
+      </div>
+    `).join('');
+    const total = Object.values(cart).reduce((s, i) => s + i.price * i.qty, 0);
+    document.getElementById("modalTotal").textContent = total.toLocaleString() + "원";
+  }
+
+  document.getElementById("openCartBtn").addEventListener("click", () => {
+    renderCartModal();
+    document.getElementById("cartModal").style.display = "flex";
+  });
+
+  window.closeModal = () => {
+    document.getElementById("cartModal").style.display = "none";
+  };
+
+  document.getElementById("submitOrderBtn").addEventListener("click", async () => {
+    const table = tableSelect.value;
+    if (!table) {
+      alert("상단에서 테이블 번호를 먼저 선택해주세요!");
+      return;
+    }
+    const items = Object.values(cart);
+    if (items.length === 0) return;
+
+    const total = items.reduce((s, i) => s + i.price * i.qty, 0);
+    const memo = document.getElementById("orderMemo").value.trim();
+
+    try {
+      await push(ref(db, "orders"), {
+        table,
+        items,
+        total,
+        memo,
+        status: "대기",
+        createdAt: Date.now()
+      });
+      alert("주문이 접수되었습니다! 맛있게 조리해 드릴게요 🔥");
+      cart = {};
+      document.getElementById("orderMemo").value = "";
+      updateCartBar();
+      closeModal();
+    } catch (e) {
+      alert("주문 전송에 실패했어요. Firebase 설정을 확인해주세요.");
+      console.error(e);
+    }
+  });
+
+  renderMenu();
+</script>
+</body>
+</html>
