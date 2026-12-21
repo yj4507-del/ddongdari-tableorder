@@ -68,7 +68,7 @@
     }
 
     .category-title {
-      font-size: 17px; font-weight: bold;
+      font-size: 18px; font-weight: bold;
       color: white;
       margin: 14px 0 10px; padding-left: 8px;
     }
@@ -88,18 +88,18 @@
     }
     .menu-card.compact-card {
       min-height: auto;
-      padding: 9px 14px;
+      padding: 9px 15px;
     }
     .menu-card.compact-card .menu-info h3 {
       font-size: 16px;
       margin-bottom: 2px;
     }
     .menu-card.compact-card .menu-info p {
-      font-size: 12px;
+      font-size: 16px;
       margin-bottom: 2px;
     }
     .menu-card.compact-card .menu-price {
-      font-size: 15px;
+      font-size: 16px;
     }
 
     /* 메뉴 글자 크기 조절 */
@@ -109,18 +109,18 @@
       padding-right: 10px;
     }
     .menu-info h3 {
-      font-size: 17px;
+      font-size: 16px;
       line-height: 1.3;
       margin-bottom: 4px;
       word-break: keep-all;
     }
     .menu-info p {
-      font-size: 14px;
+      font-size: 16px;
       color: var(--text-gray);
       margin-bottom: 4px;
     }
     .menu-price {
-      font-size: 16px;
+      font-size: 17px;
       font-weight: bold;
       color: var(--text-dark);
     }
@@ -192,10 +192,23 @@
       padding: 20px; max-height: 85vh; overflow-y: auto;
     }
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .cart-item {
-      display: flex; justify-content: space-between; align-items: center;
-      padding: 10px 0; border-bottom: 1px dashed var(--border);
-    }
+
+   .cart-item {
+     display: flex; justify-content: space-between; align-items: center;
+     gap: 12px;
+     padding: 10px 0; border-bottom: 1px dashed var(--border);
+}
+   .cart-item > div:first-child {
+     flex: 1;
+     min-width: 0;
+     word-break: keep-all;   /* '청양고추'가 중간에 안 끊기게 */
+}
+   .qty-controls {
+     flex-shrink: 0;         /* 버튼 영역이 안 눌리게 */
+     white-space: nowrap;    /* - 1 + 를 항상 한 줄로 */
+}
+
+
     .qty-controls button {
       width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--main-red);
       background: white; color: var(--main-red); font-weight: bold; cursor: pointer;
@@ -305,7 +318,7 @@
       <button onclick="closeModal()" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
     </div>
     <div id="cartItemsList"></div>
-    <input type="text" id="orderMemo" class="memo-input" placeholder="요청사항 (예: 맵기 조절, 덜 맵게 등)">
+   
     <div style="margin-top:14px; text-align:right; font-weight:bold; font-size:17px;">
       총 결제 예정: <span id="modalTotal" style="color:var(--main-red);">0원</span>
     </div>
@@ -338,7 +351,7 @@
       hasSpicy: true,
       category: "🌶️ 세트 메뉴 (계란찜+주먹밥)🌶️",
       items: [
-        { id: "s1", name: "[막발] 3인세트  (막창+무뼈닭발)",
+        { id: "s1", name: "[막발3인세트] (막창+무뼈닭발)",
              desc: "막발3인분 + 계란찜 + 주먹밥", price: 36000, popular: true },
         { id: "s2", name: "[막발2인세트]  (막창+무뼈닭발)",
              desc: "막발2인분 + 계란찜 + 주먹밥", price: 30000, popular: true },
@@ -364,12 +377,12 @@
       hasSpicy: true,
       category: "🌶️ 단품 메뉴🌶️  (2인분 이상주문 가능)",
       items: [
-        { id: "m1", name: "[막발] 단품 3인분  (막창+무뼈닭발)", price: 29000 },
-        { id: "m2", name: "[막발] 단품 2인분  (막창+무뼈닭발)", price: 23000 },
-        { id: "m3", name: "[발목] 단품 3인분  (닭목살+무뼈닭발)", price: 26000 },
-        { id: "m4", name: "[발목] 단품 2인분  (닭목살+무뼈닭발)", price: 20000 },
-        { id: "m5", name: "[발목] 단품 1인분  (닭목살+무뼈닭발)", price: 13000 },
-        { id: "m6", name: "무뼈닭발 3인분", desc: "", price: 26000 },
+        { id: "m1", name: "[막발 3인분 ]  (막창+무뼈닭발)", desc: "", price: 29000 },
+        { id: "m2", name: "[막발 2인분 ]  (막창+무뼈닭발)", desc: "", price: 23000 },
+        { id: "m3", name: "[발목 3인분 ] (닭목살+무뼈닭발)", desc: "", price: 26000 },
+        { id: "m4", name: "[발목 2인분 ]  (닭목살+무뼈닭발)", desc: "", price: 20000 },
+        { id: "m5", name: "[발목 1인분 ]  (닭목살+무뼈닭발)", desc: "", price: 13000 },
+        { id: "m6", name: "[무뼈닭발 3인분]", desc: "", price: 26000 },
         { id: "m7", name: "무뼈닭발 2인분", desc: "", price: 20000 },
         { id: "m8", name: "무뼈닭발 1인분", desc: "", price: 13000 },
         { id: "m9", name: "뼈닭발 2인분", desc: "", price: 20000, noMild: true },
@@ -590,7 +603,7 @@
     if (items.length === 0) return;
 
     const total = items.reduce((s, i) => s + i.price * i.qty, 0);
-    const memo = document.getElementById("orderMemo").value.trim();
+    const memo = "";
 
     try {
       await push(ref(db, "orders"), {
@@ -601,9 +614,8 @@
         status: "대기",
         createdAt: Date.now()
       });
-      alert("주문이 접수되었습니다! \n맛있게 조리해 드릴게요 🔥");
+      alert("주문이 접수되었습니다! \n맛있게 조리해 드릴게요❤️");
       cart = {};
-      document.getElementById("orderMemo").value = "";
       updateCartBar();
       closeModal();
     } catch (e) {
