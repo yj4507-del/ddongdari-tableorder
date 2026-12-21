@@ -72,21 +72,61 @@
       color: white;
       margin: 14px 0 10px; padding-left: 8px;
     }
+
+    /* 메뉴 박스 크기 조절 */
     .menu-card {
-      background: var(--bg-white); border: 12px solid var(--border);
-      border-radius: 16px; padding: 14px; margin-bottom: 10px;
+      background: var(--bg-white);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
       display: flex; justify-content: space-between; align-items: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
-    .menu-info h3 { font-size: 15px; margin-bottom: 4px; }
-    .menu-info p { font-size: 12px; color: var(--text-gray); margin-bottom: 4px; }
-    .menu-price { font-size: 15px; font-weight: bold; color: var(--text-dark); }
-    .spicy-tag {
-      display: inline-block; font-size: 11px; color: var(--main-red);
-      background: var(--soft-red); padding: 2px 6px; border-radius: 12px; margin-left: 6px;
+
+    /* 메뉴 글자 크기 조절 */
+    .menu-info {
+      flex: 1;
+      min-width: 0;
+      padding-right: 10px;
+    }
+    .menu-info h3 {
+      font-size: 17px;
+      line-height: 1.3;
+      margin-bottom: 4px;
+    }
+    .menu-info p {
+      font-size: 14px;
+      color: var(--text-gray);
+      margin-bottom: 4px;
+    }
+    .menu-price {
+      font-size: 16px;
       font-weight: bold;
+      color: var(--text-dark);
     }
     .sold-out { opacity: 0.5; }
+
+    /* 담기 버튼 + 위쪽 인기 박스 */
+    .add-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .popular-tag {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--main-red);
+      background: var(--soft-red);
+      padding: 2px 8px;
+      border-radius: 12px;
+      font-weight: bold;
+      line-height: 1.2;
+      white-space: nowrap;
+      margin-bottom: 6px
+    }
 
     .add-btn {
       background: white;
@@ -145,41 +185,12 @@
       width: 100%; border: 1.5px solid var(--border); border-radius: 12px;
       padding: 10px; margin-top: 12px; font-size: 14px;
     }
-
-    /* 맵기 선택 모달 버튼 */
-    .spicy-options {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin: 14px 0;
-    }
-    .spicy-option {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border: 1.5px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-      font-size: 15px;
-      font-weight: bold;
-    }
-    .spicy-option.selected {
-      border-color: var(--main-red);
-      background: var(--soft-red);
-      color: var(--main-red);
-    }
-    .spicy-option input {
-      accent-color: var(--main-red);
-      width: 18px;
-      height: 18px;
-    }
   </style>
 </head>
 <body>
 
 <header>
-  <h1>똥다리불닭발 🔥 호호얼큰이 </h1>
+  <h1>똥다리불닭발 🔥 호호얼큰이</h1>
   <div class="table-badge" id="tableBadge">테이블을 선택해주세요</div>
 </header>
 
@@ -211,33 +222,6 @@
   </div>
 </div>
 
-<!-- 맵기 선택 모달 -->
-<div class="modal" id="spicyModal">
-  <div class="modal-content">
-    <div class="modal-header">
-      <h2 style="color:var(--main-red); font-size:18px;">🌶️ 맵기 선택 🌶️</h2>
-      <button onclick="closeSpicyModal()" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
-    </div>
-    <div style="font-weight:bold; font-size:16px;" id="spicyMenuName"></div>
-    <div style="font-size:13px; color:var(--text-gray); margin-top:4px;" id="spicyMenuPrice"></div>
-    <div class="spicy-options" id="spicyOptions">
-      <label class="spicy-option" data-value="1. 덜맵게">
-        <span>1. 덜맵게🌶️</span>
-        <input type="radio" name="spicyLevel" value="덜맵게">
-      </label>
-      <label class="spicy-option selected" data-value="2. 기본맛">
-        <span>2. 기본맛🌶️🌶️</span>
-        <input type="radio" name="spicyLevel" value="기본맛" checked>
-      </label>
-      <label class="spicy-option" data-value="3. 청양고추">
-        <span>3. 청양고추🌶️🌶️🌶️</span>
-        <input type="radio" name="spicyLevel" value="청양고추">
-      </label>
-    </div>
-    <button class="order-btn" style="width:100%;" id="confirmSpicyBtn">장바구니 담기</button>
-  </div>
-</div>
-
 <!-- 장바구니 모달 -->
 <div class="modal" id="cartModal">
   <div class="modal-content">
@@ -246,7 +230,7 @@
       <button onclick="closeModal()" style="border:none; background:none; font-size:20px; cursor:pointer;">✕</button>
     </div>
     <div id="cartItemsList"></div>
-    <input type="text" id="orderMemo" class="memo-input" placeholder="요청사항 (예: 맵기 조절, 덜 맵게 등)">
+    <input type="text" id="orderMemo" class="memo-input" placeholder="요청사항 (예: 덜 맵게, 양념 많이 등)">
     <div style="margin-top:14px; text-align:right; font-weight:bold; font-size:17px;">
       총 결제 예정: <span id="modalTotal" style="color:var(--main-red);">0원</span>
     </div>
@@ -276,25 +260,35 @@
     {
       key: "set",
       tabLabel: "세트",
-      hasSpicy: true,
+      hasSpicy: false,
       category: "🌶️ 세트 메뉴 (계란찜+주먹밥)🌶️",
       items: [
-        { id: "s1", name: "막발세트3 (3인)", desc: "막창 + 무뼈닭발", price: 36000 },
-        { id: "s2", name: "막발세트2 (2인)", desc: "막창 + 무뼈닭발", price: 30000 },
-        { id: "s3", name: "발목세트3 (3인)", desc: "무뼈닭발 + 닭목살", price: 33000 },
-        { id: "s4", name: "발목세트2 (2인)", desc: "무뼈닭발 + 닭목살", price: 27000 },
-        { id: "s5", name: "발목세트1 (1인)", desc: "무뼈닭발 + 닭목살", price: 21000 },
-        { id: "s6", name: "무뼈세트3 (3인)", desc: "무뼈닭발 3인 + 계란찜 + 주먹밥", price: 33000 },
-        { id: "s7", name: "무뼈세트2 (2인)", desc: "무뼈닭발 2인 + 계란찜 + 주먹밥", price: 27000 },
-        { id: "s8", name: "무뼈세트1 (1인)", desc: "무뼈닭발 1인 + 계란찜 + 주먹밥", price: 21000 },
-        { id: "s9", name: "뼈세트 (2인)", desc: "뼈닭발 2인 + 계란찜 + 주먹밥", price: 27000 },
-        { id: "s10", name: "날개세트 (2인)", desc: "닭날개 2인 + 계란찜 + 주먹밥", price: 27000 }
+        { id: "s1", name: "[막발] 3인세트  (막창+무뼈닭발)", 
+               desc: "막발3인분 + 계란찜 + 주먹밥", price: 36000, popular: true },
+        { id: "s2", name: "[막발2인세트]  (막창+무뼈닭발)", 
+               desc: "막발2인분 + 계란찜 + 주먹밥", price: 30000, popular: true },
+        { id: "s3", name: "[발목3인세트]  (닭목살+무뼈닭발)", 
+               desc: "발목3인분 + 계란찜 + 주먹밥 ", price: 33000 },
+        { id: "s4", name: "[발목2인세트]  (닭목살+무뼈닭발)", 
+               desc: "발목2인분 + 계란찜 + 주먹밥", price: 27000 },
+        { id: "s5", name: "[발목1인세트]  (닭목살+무뼈닭발)1인세트", 
+               desc: "발목1인분 + 계란찜 + 주먹밥", price: 21000 },
+        { id: "s6", name: "무뼈세트3 (3인)", 
+               desc: "무뼈닭발 3인 + 계란찜 + 주먹밥", price: 33000 },
+        { id: "s7", name: "무뼈세트2 (2인)", 
+               desc: "무뼈닭발 2인 + 계란찜 + 주먹밥", price: 27000 },
+        { id: "s8", name: "무뼈세트1 (1인)", 
+               desc: "무뼈닭발 1인 + 계란찜 + 주먹밥", price: 21000 },
+        { id: "s9", name: "뼈세트 (2인)", 
+               desc: "뼈닭발 2인 + 계란찜 + 주먹밥", price: 27000 },
+        { id: "s10", name: "날개세트 (2인)", 
+               desc: "닭날개 2인 + 계란찜 + 주먹밥", price: 27000 }
       ]
     },
     {
       key: "single",
       tabLabel: "단품",
-      hasSpicy: true,
+      hasSpicy: false,
       category: "🌶️ 단품 메뉴🌶️  (2인분 이상주문 가능)",
       items: [
         { id: "m1", name: "[막발] 단품 3인", desc: "막창 + 무뼈닭발", price: 29000 },
@@ -327,8 +321,8 @@
     {
       key: "drink",
       tabLabel: "주류·음료",
-hasSpicy: false,
-      category: "🍺 음료 & 주류 🍺", 
+      hasSpicy: false,
+      category: "🍺 음료 & 주류 🍺",
       items: [
         { id: "a1", name: "대선", desc: "주류", price: 4500 },
         { id: "a2", name: "좋은데이", desc: "주류", price: 4500 },
@@ -347,7 +341,6 @@ hasSpicy: false,
 
   let activeCategory = "set";
   let cart = {};
-  let pendingItem = null;
 
   const tableSelect = document.getElementById("tableSelect");
   const tableBadge = document.getElementById("tableBadge");
@@ -391,64 +384,24 @@ hasSpicy: false,
       ${currentCat.items.map(item => `
         <div class="menu-card ${item.soldOut ? 'sold-out' : ''}">
           <div class="menu-info">
-            <h3>
-              ${item.name}
-              ${currentCat.hasSpicy && !item.soldOut ? '<span class="spicy-tag">맵기선택</span>' : ''}
-            </h3>
+            <h3>${item.name}</h3>
             ${item.desc ? `<p>${item.desc}</p>` : ''}
             <div class="menu-price">${item.price.toLocaleString()}원</div>
           </div>
-          <button
-            class="add-btn"
-            ${item.soldOut ? 'disabled' : ''}
-            onclick="handleAddClick('${item.id}', '${item.name}', ${item.price}, ${currentCat.hasSpicy})"
-          >
-            ${item.soldOut ? '품절' : '+ 담기'}
-          </button>
+          <div class="add-wrap">
+            ${item.popular && !item.soldOut ? '<span class="popular-tag">인기❤️</span>' : ''}
+            <button
+              class="add-btn"
+              ${item.soldOut ? 'disabled' : ''}
+              onclick="addToCart('${item.id}', '${item.name}', ${item.price})"
+            >
+              ${item.soldOut ? '품절' : '+ 담기'}
+            </button>
+          </div>
         </div>
       `).join('')}
     `;
   }
-
-  window.handleAddClick = (id, name, price, hasSpicy) => {
-    if (hasSpicy) {
-      pendingItem = { id, name, price };
-      document.getElementById("spicyMenuName").textContent = name;
-      document.getElementById("spicyMenuPrice").textContent = price.toLocaleString() + "원";
-
-      // 기본값(2. 기본맛)으로 초기화
-      const radios = document.querySelectorAll('input[name="spicyLevel"]');
-      radios.forEach(r => {
-        r.checked = r.value === "기본맛";
-        r.closest(".spicy-option").classList.toggle("selected", r.checked);
-      });
-
-      document.getElementById("spicyModal").style.display = "flex";
-    } else {
-      addToCart(id, name, price);
-    }
-  };
-
-  document.querySelectorAll('input[name="spicyLevel"]').forEach(radio => {
-    radio.addEventListener("change", () => {
-      document.querySelectorAll(".spicy-option").forEach(opt => opt.classList.remove("selected"));
-      radio.closest(".spicy-option").classList.add("selected");
-    });
-  });
-
-  window.closeSpicyModal = () => {
-    document.getElementById("spicyModal").style.display = "none";
-    pendingItem = null;
-  };
-
-  document.getElementById("confirmSpicyBtn").addEventListener("click", () => {
-    if (!pendingItem) return;
-    const selected = document.querySelector('input[name="spicyLevel"]:checked')?.value || "기본맛";
-    const cartKey = `${pendingItem.id}_${selected}`;
-    const displayName = `${pendingItem.name} - ${selected}`;
-    addToCart(cartKey, displayName, pendingItem.price);
-    closeSpicyModal();
-  });
 
   window.addToCart = (id, name, price) => {
     if (!cart[id]) cart[id] = { name, price, qty: 0 };
